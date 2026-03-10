@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="flex-between">
+  <h2>Your workouts</h2>
+  <a class="btn" href="{{ url_for('new_workout') }}">+ New workout</a>
+</div>
+{% if workouts %}
+  <ul class="cards">
+    {% for w in workouts %}
+      <li class="card">
+        <h3>{{ w.name }}</h3>
+        <p class="dim">{{ w.category or "—" }}{% if w.target %} • Target: {{ w.target }}{% endif %}</p>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No workouts yet. <a href="{{ url_for('new_workout') }}">Create your first one</a>.</p>
+{% endif %}
+{% endblock %}

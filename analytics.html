@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>30-day analytics</h2>
+<div class="card">
+  <canvas id="minutesChart" height="120"></canvas>
+</div>
+<div class="card">
+  <canvas id="caloriesChart" height="120"></canvas>
+</div>
+<div class="card">
+  <canvas id="distanceChart" height="120"></canvas>
+</div>
+<div class="card">
+  <canvas id="sessionsChart" height="120"></canvas>
+</div>
+<script>
+const data = {{ data|safe }};
+function makeChart(id, label, values) {
+  const ctx = document.getElementById(id);
+  new Chart(ctx, {
+    type: 'line',
+    data: { labels: data.labels, datasets: [{ label, data: values, tension: 0.3, fill: false }]},
+    options: {
+      responsive: true,
+      plugins: { legend: { display: true }},
+      scales: { y: { beginAtZero: true } }
+    }
+  });
+}
+makeChart('minutesChart', 'Minutes', data.minutes);
+makeChart('caloriesChart', 'Calories', data.calories);
+makeChart('distanceChart', 'Distance (km)', data.distance);
+makeChart('sessionsChart', 'Sessions', data.sessions);
+</script>
+{% endblock %}

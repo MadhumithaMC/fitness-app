@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <h1>Your health, one day at a time.</h1>
+    <p>Track workouts, see progress, and stay motivated with a clean, simple dashboard.</p>
+    <a class="btn btn-primary" href="{{ url_for('register') }}">Create free account</a>
+  </div>
+  <img class="hero-img" src="{{ url_for('static', filename='img/motivation.svg') }}" alt="Motivation">
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Add a log</h2>
+<form method="post" class="card form">
+  <label>Workout
+    <select name="workout_id" required>
+      {% for w in workouts %}
+        <option value="{{ w.id }}">{{ w.name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>Date <input type="date" name="date" value="{{ today }}"></label>
+
+  <div class="grid two">
+    <label>Sets <input type="number" name="sets" min="0"></label>
+    <label>Reps <input type="number" name="reps" min="0"></label>
+  </div>
+
+  <div class="grid two">
+    <label>Duration (min) <input type="number" step="0.1" name="duration_min" min="0"></label>
+    <label>Distance (km) <input type="number" step="0.01" name="distance_km" min="0"></label>
+  </div>
+
+  <label>Calories <input type="number" name="calories" min="0"></label>
+  <label>Notes <textarea name="notes" rows="3" placeholder="How did it feel?"></textarea></label>
+
+  <button class="btn btn-primary" type="submit">Add log</button>
+</form>
+{% endblock %}

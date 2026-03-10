@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="dash-hero card">
+  <div class="dash-hero-left">
+    <h2>Hi {{ user.name }} 👋</h2>
+    <p>Keep going! Small steps add up.</p>
+    <a class="btn" href="{{ url_for('new_log') }}">+ Add today's workout</a>
+  </div>
+  <img class="dash-hero-img" src="{{ url_for('static', filename='img/motivation.svg') }}" alt="Motivation">
+</section>
+
+<section class="grid">
+  <div class="card">
+    <h3>Last 7 days</h3>
+    <div class="stats">
+      <div><strong>{{ agg7.sessions }}</strong><span>sessions</span></div>
+      <div><strong>{{ "%.0f"|format(agg7.minutes or 0) }}</strong><span>min</span></div>
+      <div><strong>{{ agg7.calories }}</strong><span>cal</span></div>
+      <div><strong>{{ "%.2f"|format(agg7.distance or 0) }}</strong><span>km</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Last 30 days</h3>
+    <div class="stats">
+      <div><strong>{{ agg30.sessions }}</strong><span>sessions</span></div>
+      <div><strong>{{ "%.0f"|format(agg30.minutes or 0) }}</strong><span>min</span></div>
+      <div><strong>{{ agg30.calories }}</strong><span>cal</span></div>
+      <div><strong>{{ "%.2f"|format(agg30.distance or 0) }}</strong><span>km</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="card">
+  <h3>Consistency (last 14 days)</h3>
+  <canvas id="sessionsChart" height="120"></canvas>
+</div>
+
+<section class="grid">
+  <div class="card">
+    <h3>Today's logs ({{ (now() if false else "") }})</h3>
+    {% if today_logs %}
+      <ul class="list">
+        {% for log in today_logs %}
+        <li>
+          <strong>{{ log.workout.name }}</strong> —
+          {% if log.sets %}{{ log.sets }} sets{% endif %}
+          {% if log.reps %} x {{ log.reps }} reps{% endif %}
+          {% if log.duration_min %} • {{ "%.0f"|format(log.duration_min) }} min{% endif %}
+          {% if log.distance_km %} • {{ "%.2f"|format(log.distance_km) }} km{% endif %}
+          {% if log.calories %} • {{ log.calories }} cal{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No logs yet today. <a href="{{ url_for('new_log') }}">Add one</a>.</p>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h3>Recent activity</h3>
+    {% if recent_logs %}
+      <ul class="list">
+        {% for log in recent_logs %}
+        <li>
+          <span class="dim">{{ log.date|fmtdate }}</span> — <strong>{{ log.workout.name }}</strong>
+          {% if log.duration_min %} ({{ "%.0f"|format(log.duration_min) }} min){% endif %}
+          {% if log.calories %} • {{ log.calories }} cal{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No activity yet. Start by <a href="{{ url_for('new_workout') }}">creating a workout</a>.</p>
+    {% endif %}
+  </div>
+</section>
+
+<script>
+const labels = {{ chart_labels|safe }};
+const values = {{ chart_values|safe }};
+const ctx = document.getElementById('sessionsChart');
+new Chart(ctx, {
+  type: 'bar',
+  data: { labels, datasets: [{ label: 'Sessions', data: values }]},
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false }},
+    scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+  }
+});
+</script>
+{% endblock %}

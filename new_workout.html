@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>New workout</h2>
+<form method="post" class="card form">
+  <label>Name <input name="name" placeholder="Squat / Run / Yoga" required></label>
+  <label>Category
+    <select name="category">
+      <option value="">—</option>
+      <option>Strength</option>
+      <option>Cardio</option>
+      <option>Mobility</option>
+      <option>Other</option>
+    </select>
+  </label>
+  <label>Target <input name="target" placeholder="e.g., 5x5, 30 min, 10k steps"></label>
+  <button class="btn btn-primary" type="submit">Save</button>
+</form>
+{% endblock %}
